@@ -1,0 +1,7 @@
+packages:
+  - 'packages/main-app'
+  - 'packages/access-app'
+  - 'packages/surveillance-app'
+  - 'packages/property-app'
+  - 'packages/community-app'
+  - 'packages/shared'

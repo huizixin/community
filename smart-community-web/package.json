@@ -1,0 +1,41 @@
+{
+  "name": "smart-community-web",
+  "version": "1.0.0",
+  "description": "智慧社区管理系统前端应用 - Monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:main": "pnpm --filter main-app run dev",
+    "dev:access": "pnpm --filter access-app run dev",
+    "dev:surveillance": "pnpm --filter surveillance-app run dev",
+    "dev:property": "pnpm --filter property-app run dev",
+    "dev:community": "pnpm --filter community-app run dev",
+    "build": "pnpm -r run build",
+    "build:main": "pnpm --filter main-app run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "clean": "pnpm -r run clean && rm -rf node_modules",
+    "type-check": "pnpm -r run type-check",
+    "preview": "pnpm -r --parallel run preview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-vue": "^4.5.2",
+    "@vue/eslint-config-prettier": "^8.0.0",
+    "@vue/eslint-config-typescript": "^12.0.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "eslint-plugin-vue": "^9.19.2",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vue-tsc": "^1.8.25"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.12.0"
+}
