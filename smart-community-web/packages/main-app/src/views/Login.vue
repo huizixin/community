@@ -111,22 +111,20 @@ const handleLogin = async () => {
     await loginFormRef.value.validate()
     loading.value = true
     
-    // 模拟登录API调用
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    // 设置用户信息
-    await userStore.loginAction({
+    // 调用用户store的登录方法
+    const success = await userStore.loginAction({
       username: loginForm.username,
-      userType: loginForm.userType,
-      token: 'mock-jwt-token-' + Date.now()
+      password: loginForm.password,
+      userType: loginForm.userType
     })
     
-    ElMessage.success('登录成功！')
-    router.push('/dashboard')
+    if (success) {
+      ElMessage.success('登录成功！')
+      router.push('/dashboard')
+    }
     
   } catch (error) {
     console.error('登录失败:', error)
-    ElMessage.error('登录失败，请检查用户名和密码')
   } finally {
     loading.value = false
   }

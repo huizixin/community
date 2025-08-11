@@ -1,87 +1,98 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { User, LoginForm, UserInfo } from '../types/user'
-import { login, getUserInfo, logout } from '../api/auth'
+import type { UserInfo, UserType, LoginForm } from '@/types/user'
+import { login as loginApi } from '@/api/auth'
 import { ElMessage } from 'element-plus'
 
 export const useUserStore = defineStore('user', () => {
   // 状态
   const token = ref<string>('')
   const userInfo = ref<UserInfo | null>(null)
-  const permissions = ref<string[]>([])
   const roles = ref<string[]>([])
+  const permissions = ref<string[]>([])
 
   // 计算属性
   const isLoggedIn = computed(() => !!token.value && !!userInfo.value)
-  const userName = computed(() => userInfo.value?.username || '')
-  const userType = computed(() => userInfo.value?.userType || '')
-  const avatar = computed(() => userInfo.value?.avatar || '')
+  const userType = computed(() => userInfo.value?.userType)
+  const userName = computed(() => userInfo.value?.realName || userInfo.value?.username)
+  const userAvatar = computed(() => userInfo.value?.avatar || '/default-avatar.png')
 
-  // 登录
-  const loginAction = async (loginForm: LoginForm) => {
+  // 登录方法
+  const loginAction = async (loginData: LoginForm) => {
     try {
-      const response = await login(loginForm)
-      const { token: accessToken, user } = response.data
+      const response = await loginApi(loginData)
       
-      // 保存token和用户信息
-      token.value = accessToken
-      userInfo.value = user
-      roles.value = user.roles || []
-      permissions.value = user.permissions || []
-      
-      // 保存到本地存储
-      localStorage.setItem('token', accessToken)
-      localStorage.setItem('userInfo', JSON.stringify(user))
-      
-      ElMessage.success('登录成功')
-      return true
-    } catch (error: any) {
-      ElMessage.error(error.message || '登录失败')
+      if (response.code === 200) {
+        // 保存token和用户信息
+        token.value = response.data.token
+        userInfo.value = response.data.user
+        roles.value = response.data.user.roles || []
+        permissions.value = response.data.user.permissions || []
+
+        // 持久化存储
+        localStorage.setItem('token', token.value)
+        localStorage.setItem('userInfo', JSON.stringify(userInfo.value))
+        localStorage.setItem('roles', JSON.stringify(roles.value))
+        localStorage.setItem('permissions', JSON.stringify(permissions.value))
+
+        ElMessage.success('登录成功！')
+        return true
+      } else {
+        ElMessage.error(response.message || '登录失败')
+        return false
+      }
+    } catch (error) {
+      console.error('登录失败:', error)
+      ElMessage.error('网络连接失败，请检查网络')
       return false
     }
   }
 
-  // 登出
-  const logoutAction = async () => {
-    try {
-      await logout()
-    } catch (error) {
-      console.error('登出接口调用失败:', error)
-    } finally {
-      // 清除状态
-      token.value = ''
-      userInfo.value = null
-      permissions.value = []
-      roles.value = []
-      
-      // 清除本地存储
-      localStorage.removeItem('token')
-      localStorage.removeItem('userInfo')
-      
-      ElMessage.success('已退出登录')
-    }
+  // 登出方法
+  const logoutAction = () => {
+    token.value = ''
+    userInfo.value = null
+    roles.value = []
+    permissions.value = []
+
+    // 清除本地存储
+    localStorage.removeItem('token')
+    localStorage.removeItem('userInfo')
+    localStorage.removeItem('roles')
+    localStorage.removeItem('permissions')
+
+    ElMessage.success('已退出登录')
   }
 
   // 初始化用户信息
   const initUserInfo = async () => {
     const savedToken = localStorage.getItem('token')
     const savedUserInfo = localStorage.getItem('userInfo')
+    const savedRoles = localStorage.getItem('roles')
+    const savedPermissions = localStorage.getItem('permissions')
     
     if (savedToken && savedUserInfo) {
       token.value = savedToken
       try {
         userInfo.value = JSON.parse(savedUserInfo)
-        
-        // 验证token有效性
-        const response = await getUserInfo()
-        userInfo.value = response.data
-        roles.value = response.data.roles || []
-        permissions.value = response.data.permissions || []
+        roles.value = savedRoles ? JSON.parse(savedRoles) : []
+        permissions.value = savedPermissions ? JSON.parse(savedPermissions) : []
       } catch (error) {
-        // token无效，清除本地存储
-        await logoutAction()
+        console.error('解析用户信息失败:', error)
+        logoutAction()
       }
     }
+  }
+
+  // 检查权限
+  const hasPermission = (permission: string): boolean => {
+    if (permissions.value.includes('*')) return true
+    return permissions.value.includes(permission)
+  }
+
+  // 检查角色
+  const hasRole = (role: string): boolean => {
+    return roles.value.includes(role)
   }
 
   // 更新用户信息
@@ -92,35 +103,25 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  // 检查权限
-  const hasPermission = (permission: string) => {
-    return permissions.value.includes(permission)
-  }
-
-  // 检查角色
-  const hasRole = (role: string) => {
-    return roles.value.includes(role)
-  }
-
   return {
     // 状态
     token,
     userInfo,
-    permissions,
     roles,
+    permissions,
     
     // 计算属性
     isLoggedIn,
-    userName,
     userType,
-    avatar,
+    userName,
+    userAvatar,
     
     // 方法
     loginAction,
     logoutAction,
     initUserInfo,
-    updateUserInfo,
     hasPermission,
-    hasRole
+    hasRole,
+    updateUserInfo
   }
 })

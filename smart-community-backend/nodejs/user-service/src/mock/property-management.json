@@ -1,0 +1,161 @@
+{
+  "maintenanceRequests": [
+    {
+      "id": "maint_001",
+      "title": "水龙头漏水",
+      "description": "厨房水龙头一直滴水，需要维修",
+      "type": "plumbing",
+      "priority": "medium",
+      "status": "pending",
+      "reportedBy": "4",
+      "assignedTo": null,
+      "houseId": "house_001",
+      "houseNumber": "1栋2单元301",
+      "communityId": "community_001",
+      "images": ["/maintenance/maint_001_1.jpg", "/maintenance/maint_001_2.jpg"],
+      "estimatedCost": 50,
+      "actualCost": null,
+      "scheduledDate": null,
+      "completedDate": null,
+      "createdAt": "2025-08-10T14:30:00.000Z",
+      "updatedAt": "2025-08-10T14:30:00.000Z",
+      "metadata": {
+        "urgency": "normal",
+        "contactPhone": "13800138003"
+      }
+    },
+    {
+      "id": "maint_002",
+      "title": "电梯故障",
+      "description": "1栋电梯按钮失灵，无法正常使用",
+      "type": "elevator",
+      "priority": "high",
+      "status": "in_progress",
+      "reportedBy": "5",
+      "assignedTo": "maintenance_001",
+      "houseId": null,
+      "houseNumber": null,
+      "communityId": "community_001",
+      "images": ["/maintenance/maint_002_1.jpg"],
+      "estimatedCost": 500,
+      "actualCost": null,
+      "scheduledDate": "2025-08-11T09:00:00.000Z",
+      "completedDate": null,
+      "createdAt": "2025-08-11T06:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z",
+      "metadata": {
+        "urgency": "urgent",
+        "contactPhone": "13800138004",
+        "buildingId": "building_001"
+      }
+    }
+  ],
+  "visitors": [
+    {
+      "id": "visitor_001",
+      "name": "张三",
+      "phone": "13900139000",
+      "idCard": "110101199006061234",
+      "purpose": "快递配送",
+      "visitingHouse": "1栋2单元301",
+      "visitingResident": "王业主",
+      "authorizedBy": "4",
+      "entryTime": "2025-08-11T08:00:00.000Z",
+      "exitTime": null,
+      "expectedDuration": 30,
+      "status": "in_community",
+      "accessCode": "VIS_20250811_001",
+      "photo": "/visitors/visitor_001.jpg",
+      "createdAt": "2025-08-11T07:30:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "visitor_002",
+      "name": "李四",
+      "phone": "13900139001",
+      "idCard": "110101199007071234",
+      "purpose": "朋友拜访",
+      "visitingHouse": "1栋2单元301",
+      "visitingResident": "赵租客",
+      "authorizedBy": "5",
+      "entryTime": "2025-08-10T19:00:00.000Z",
+      "exitTime": "2025-08-10T22:30:00.000Z",
+      "expectedDuration": 180,
+      "status": "completed",
+      "accessCode": "VIS_20250810_002",
+      "photo": "/visitors/visitor_002.jpg",
+      "createdAt": "2025-08-10T18:30:00.000Z",
+      "updatedAt": "2025-08-10T22:30:00.000Z"
+    }
+  ],
+  "propertyFees": [
+    {
+      "id": "fee_001",
+      "houseId": "house_001",
+      "houseNumber": "1栋2单元301",
+      "ownerId": "4",
+      "tenantId": "5",
+      "payerId": "5",
+      "feeType": "property_management",
+      "period": "2025-08",
+      "amount": 350.00,
+      "dueDate": "2025-08-15T00:00:00.000Z",
+      "paidDate": null,
+      "status": "unpaid",
+      "description": "物业管理费 - 2025年8月",
+      "createdAt": "2025-08-01T00:00:00.000Z",
+      "updatedAt": "2025-08-01T00:00:00.000Z"
+    },
+    {
+      "id": "fee_002",
+      "houseId": "house_001",
+      "houseNumber": "1栋2单元301",
+      "ownerId": "4",
+      "tenantId": "5",
+      "payerId": "5",
+      "feeType": "utilities",
+      "period": "2025-07",
+      "amount": 280.50,
+      "dueDate": "2025-08-10T00:00:00.000Z",
+      "paidDate": "2025-08-08T10:30:00.000Z",
+      "status": "paid",
+      "description": "水电费 - 2025年7月",
+      "createdAt": "2025-08-01T00:00:00.000Z",
+      "updatedAt": "2025-08-08T10:30:00.000Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "announce_001",
+      "title": "停水通知",
+      "content": "因市政管网维修，本社区将于8月12日上午9:00-17:00停水，请各位业主提前储水。给您带来的不便敬请谅解。",
+      "type": "maintenance",
+      "priority": "high",
+      "publishedBy": "3",
+      "targetAudience": "all",
+      "communityId": "community_001",
+      "publishDate": "2025-08-11T08:00:00.000Z",
+      "expiryDate": "2025-08-12T18:00:00.000Z",
+      "status": "published",
+      "readCount": 156,
+      "createdAt": "2025-08-11T07:30:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "announce_002",
+      "title": "社区活动通知",
+      "content": "本周六下午2点在社区广场举办夏日音乐会，欢迎各位业主携家人参加。现场有精彩表演和小食品尝。",
+      "type": "activity",
+      "priority": "normal",
+      "publishedBy": "2",
+      "targetAudience": "residents",
+      "communityId": "community_001",
+      "publishDate": "2025-08-09T10:00:00.000Z",
+      "expiryDate": "2025-08-17T00:00:00.000Z",
+      "status": "published",
+      "readCount": 89,
+      "createdAt": "2025-08-09T09:30:00.000Z",
+      "updatedAt": "2025-08-09T10:00:00.000Z"
+    }
+  ]
+}

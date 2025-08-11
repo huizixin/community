@@ -1,0 +1,86 @@
+{
+  "name": "smart-community-system",
+  "version": "1.0.0",
+  "description": "智慧社区管理系统 - 基于物联网技术的现代化社区综合管理平台",
+  "keywords": [
+    "smart-community",
+    "iot",
+    "property-management",
+    "access-control",
+    "monitoring",
+    "vue3",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "Smart Community Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/smart-community-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/smart-community-system/issues"
+  },
+  "homepage": "https://github.com/your-org/smart-community-system#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd smart-community-web && pnpm dev:main",
+    "dev:backend": "cd smart-community-backend/nodejs/user-service && npm run start:dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd smart-community-web && pnpm build:main",
+    "build:backend": "cd smart-community-backend/nodejs/user-service && npm run build",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:frontend": "cd smart-community-web && pnpm preview:main",
+    "start:backend": "cd smart-community-backend/nodejs/user-service && npm run start:prod",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd smart-community-web && pnpm test",
+    "test:backend": "cd smart-community-backend/nodejs/user-service && npm run test",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd smart-community-web && pnpm lint",
+    "lint:backend": "cd smart-community-backend/nodejs/user-service && npm run lint",
+    "format": "npm run format:frontend && npm run format:backend",
+    "format:frontend": "cd smart-community-web && pnpm format",
+    "format:backend": "cd smart-community-backend/nodejs/user-service && npm run format",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm run setup:frontend && npm run setup:backend",
+    "setup:frontend": "cd smart-community-web && pnpm install",
+    "setup:backend": "cd smart-community-backend/nodejs/user-service && npm install",
+    "clean": "npm run clean:frontend && npm run clean:backend",
+    "clean:frontend": "cd smart-community-web && rm -rf node_modules dist",
+    "clean:backend": "cd smart-community-backend/nodejs/user-service && rm -rf node_modules dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  },
+  "lint-staged": {
+    "*.{js,ts,vue}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,scss,less}": [
+      "prettier --write"
+    ],
+    "*.{md,json}": [
+      "prettier --write"
+    ]
+  },
+  "workspaces": [
+    "smart-community-web/packages/*",
+    "smart-community-backend/nodejs/*"
+  ]
+}

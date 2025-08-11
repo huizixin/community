@@ -15,13 +15,20 @@ export enum Gender {
   OTHER = 'other',
 }
 
+export enum MaritalStatus {
+  SINGLE = 'single',
+  MARRIED = 'married',
+  DIVORCED = 'divorced',
+  WIDOWED = 'widowed',
+}
+
 @Entity('user_profiles')
 export class UserProfile {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'uuid' })
-  userId: string;
+  @Column({ nullable: true, length: 100 })
+  nickname: string;
 
   @Column({
     type: 'enum',
@@ -33,23 +40,21 @@ export class UserProfile {
   @Column({ type: 'date', nullable: true })
   birthday: Date;
 
+  @Column({
+    type: 'enum',
+    enum: MaritalStatus,
+    nullable: true,
+  })
+  maritalStatus: MaritalStatus;
+
   @Column({ nullable: true, length: 200 })
   address: string;
 
-  @Column({ nullable: true, length: 50 })
-  city: string;
+  @Column({ nullable: true, length: 100 })
+  occupation: string;
 
-  @Column({ nullable: true, length: 50 })
-  province: string;
-
-  @Column({ nullable: true, length: 10 })
-  zipCode: string;
-
-  @Column({ nullable: true, length: 50 })
+  @Column({ nullable: true, length: 100 })
   company: string;
-
-  @Column({ nullable: true, length: 50 })
-  position: string;
 
   @Column({ nullable: true, length: 500 })
   bio: string;
@@ -60,16 +65,26 @@ export class UserProfile {
   @Column({ type: 'jsonb', nullable: true })
   preferences: Record<string, any>;
 
+  @Column({ type: 'jsonb', nullable: true })
+  emergencyContact: {
+    name: string;
+    phone: string;
+    relationship: string;
+  };
+
   @CreateDateColumn()
   createdAt: Date;
 
   @UpdateDateColumn()
   updatedAt: Date;
 
-  // 关联用户
-  @ManyToOne(() => User, user => user.profiles)
+  // 关联用户 - 修复关联关系
+  @ManyToOne(() => User, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
   user: User;
+
+  @Column()
+  userId: string;
 
   constructor(partial: Partial<UserProfile>) {
     Object.assign(this, partial);

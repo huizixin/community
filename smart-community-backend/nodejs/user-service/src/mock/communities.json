@@ -1,0 +1,58 @@
+{
+  "communities": [
+    {
+      "id": "community_001",
+      "name": "阳光社区",
+      "code": "YG001",
+      "address": "北京市朝阳区阳光街123号",
+      "district": "朝阳区",
+      "city": "北京市",
+      "province": "北京市",
+      "postalCode": "100000",
+      "totalBuildings": 12,
+      "totalUnits": 48,
+      "totalHouses": 1200,
+      "totalResidents": 3200,
+      "propertyCompany": "阳光物业管理公司",
+      "contactPhone": "010-12345678",
+      "emergencyPhone": "010-87654321",
+      "status": "active",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T00:00:00.000Z",
+      "metadata": {
+        "buildYear": 2018,
+        "totalArea": 150000,
+        "greenRate": 0.35,
+        "parkingSpaces": 800,
+        "facilities": ["游泳池", "健身房", "儿童乐园", "老年活动中心", "商业街"]
+      }
+    },
+    {
+      "id": "community_002", 
+      "name": "翠湖花园",
+      "code": "CH002",
+      "address": "北京市海淀区翠湖路456号",
+      "district": "海淀区",
+      "city": "北京市",
+      "province": "北京市",
+      "postalCode": "100080",
+      "totalBuildings": 8,
+      "totalUnits": 32,
+      "totalHouses": 800,
+      "totalResidents": 2100,
+      "propertyCompany": "翠湖物业服务有限公司",
+      "contactPhone": "010-23456789",
+      "emergencyPhone": "010-98765432",
+      "status": "active",
+      "createdAt": "2023-03-15T00:00:00.000Z",
+      "updatedAt": "2025-08-11T00:00:00.000Z",
+      "metadata": {
+        "buildYear": 2020,
+        "totalArea": 120000,
+        "greenRate": 0.42,
+        "parkingSpaces": 600,
+        "facilities": ["湖景步道", "健身房", "图书馆", "咖啡厅", "超市"]
+      }
+    }
+  ]
+}

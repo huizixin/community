@@ -1,0 +1,137 @@
+{
+  "doors": [
+    {
+      "id": "door_001",
+      "name": "社区大门",
+      "type": "main_gate",
+      "location": "社区主入口",
+      "communityId": "community_001",
+      "buildingId": null,
+      "unitId": null,
+      "floorId": null,
+      "status": "online",
+      "authMethods": ["key", "face", "fingerprint", "qr_code"],
+      "deviceId": "AC_MAIN_001",
+      "ipAddress": "192.168.1.201",
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "door_002",
+      "name": "1栋单元门",
+      "type": "unit_door",
+      "location": "1栋主入口",
+      "communityId": "community_001",
+      "buildingId": "building_001",
+      "unitId": "unit_001",
+      "floorId": null,
+      "status": "online",
+      "authMethods": ["key", "face", "fingerprint", "qr_code"],
+      "deviceId": "AC_UNIT_001",
+      "ipAddress": "192.168.1.202",
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "door_003",
+      "name": "3楼防火门",
+      "type": "fire_door",
+      "location": "1栋2单元3楼",
+      "communityId": "community_001",
+      "buildingId": "building_001",
+      "unitId": "unit_002",
+      "floorId": "floor_003",
+      "status": "online",
+      "authMethods": ["key", "face", "fingerprint"],
+      "deviceId": "AC_FIRE_003",
+      "ipAddress": "192.168.1.203",
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    }
+  ],
+  "accessRecords": [
+    {
+      "id": "record_001",
+      "doorId": "door_001",
+      "userId": "4",
+      "authMethod": "face",
+      "result": "success",
+      "timestamp": "2025-08-11T07:45:00.000Z",
+      "ipAddress": "192.168.1.201",
+      "metadata": {
+        "confidence": 0.98,
+        "temperature": 36.5
+      }
+    },
+    {
+      "id": "record_002",
+      "doorId": "door_002",
+      "userId": "5",
+      "authMethod": "fingerprint",
+      "result": "success",
+      "timestamp": "2025-08-11T08:10:00.000Z",
+      "ipAddress": "192.168.1.202",
+      "metadata": {
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "record_003",
+      "doorId": "door_001",
+      "userId": null,
+      "authMethod": "qr_code",
+      "result": "failed",
+      "timestamp": "2025-08-11T08:15:00.000Z",
+      "ipAddress": "192.168.1.201",
+      "metadata": {
+        "reason": "expired_code",
+        "visitorCode": "VIS_20250811_001"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm_001",
+      "userId": "4",
+      "doorId": "door_001",
+      "authMethods": ["key", "face", "fingerprint"],
+      "validFrom": "2025-01-01T00:00:00.000Z",
+      "validTo": "2025-12-31T23:59:59.000Z",
+      "status": "active",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "perm_002",
+      "userId": "5",
+      "doorId": "door_001",
+      "authMethods": ["fingerprint", "qr_code"],
+      "validFrom": "2025-06-01T00:00:00.000Z",
+      "validTo": "2026-05-31T23:59:59.000Z",
+      "status": "active",
+      "createdAt": "2025-06-01T00:00:00.000Z",
+      "updatedAt": "2025-06-01T00:00:00.000Z"
+    }
+  ],
+  "visitorCodes": [
+    {
+      "id": "code_001",
+      "code": "VIS_20250811_001",
+      "type": "temporary",
+      "doorIds": ["door_001", "door_002"],
+      "visitorName": "快递员张三",
+      "visitorPhone": "13900139000",
+      "authorizedBy": "4",
+      "validFrom": "2025-08-11T08:00:00.000Z",
+      "validTo": "2025-08-11T18:00:00.000Z",
+      "usageCount": 0,
+      "maxUsage": 2,
+      "status": "active",
+      "createdAt": "2025-08-11T07:30:00.000Z",
+      "updatedAt": "2025-08-11T07:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "communities": [
+    {
+      "id": "comm_001",
+      "name": "阳光花园社区",
+      "address": "北京市朝阳区阳光大街123号",
+      "type": "residential",
+      "status": "active",
+      "totalBuildings": 12,
+      "totalUnits": 480,
+      "population": 1256,
+      "area": 85000,
+      "establishedDate": "2020-06-15T00:00:00Z",
+      "managementCompany": "阳光物业管理有限公司",
+      "contactPhone": "010-12345678",
+      "description": "现代化住宅社区，配套设施完善，环境优美",
+      "facilities": ["游泳池", "健身房", "儿童游乐场", "停车场", "商业中心"],
+      "createdAt": "2023-01-15T08:00:00Z",
+      "updatedAt": "2024-08-10T10:30:00Z"
+    },
+    {
+      "id": "comm_002",
+      "name": "绿城商业广场",
+      "address": "北京市海淀区中关村南大街456号",
+      "type": "commercial",
+      "status": "active",
+      "totalBuildings": 3,
+      "totalUnits": 120,
+      "population": 0,
+      "area": 45000,
+      "establishedDate": "2021-03-20T00:00:00Z",
+      "managementCompany": "绿城商业管理集团",
+      "contactPhone": "010-87654321",
+      "description": "高端商业综合体，集购物、办公、娱乐于一体",
+      "facilities": ["购物中心", "写字楼", "餐饮区", "地下停车场", "会议中心"],
+      "createdAt": "2023-03-20T09:15:00Z",
+      "updatedAt": "2024-08-09T14:20:00Z"
+    },
+    {
+      "id": "comm_003",
+      "name": "和谐家园",
+      "address": "北京市丰台区和谐路789号",
+      "type": "mixed",
+      "status": "active",
+      "totalBuildings": 8,
+      "totalUnits": 320,
+      "population": 856,
+      "area": 62000,
+      "establishedDate": "2019-09-10T00:00:00Z",
+      "managementCompany": "和谐物业服务有限公司",
+      "contactPhone": "010-11223344",
+      "description": "住商混合社区，生活便利，交通便捷",
+      "facilities": ["住宅区", "商铺", "幼儿园", "社区医院", "公园"],
+      "createdAt": "2023-02-10T10:00:00Z",
+      "updatedAt": "2024-08-08T16:45:00Z"
+    }
+  ],
+  "communityServices": [
+    {
+      "id": "service_001",
+      "communityId": "comm_001",
+      "name": "社区医疗站",
+      "category": "healthcare",
+      "provider": "朝阳区卫生局",
+      "status": "active",
+      "usageCount": 1250,
+      "rating": 4.5,
+      "description": "提供基础医疗服务、健康咨询、疫苗接种等服务",
+      "contactInfo": "010-12345001",
+      "operatingHours": "08:00-18:00",
+      "location": "1号楼1层",
+      "createdAt": "2023-02-01T08:00:00Z",
+      "updatedAt": "2024-08-10T09:00:00Z"
+    },
+    {
+      "id": "service_002",
+      "communityId": "comm_001",
+      "name": "阳光幼儿园",
+      "category": "education",
+      "provider": "阳光教育集团",
+      "status": "active",
+      "usageCount": 180,
+      "rating": 4.8,
+      "description": "3-6岁幼儿教育，双语教学，小班制",
+      "contactInfo": "010-12345002",
+      "operatingHours": "07:30-17:30",
+      "location": "社区东侧独立建筑",
+      "createdAt": "2023-02-15T08:00:00Z",
+      "updatedAt": "2024-08-09T15:30:00Z"
+    },
+    {
+      "id": "service_003",
+      "communityId": "comm_001",
+      "name": "便民超市",
+      "category": "shopping",
+      "provider": "华联超市",
+      "status": "active",
+      "usageCount": 2800,
+      "rating": 4.2,
+      "description": "日用品、生鲜食品、生活用品一站式购物",
+      "contactInfo": "010-12345003",
+      "operatingHours": "06:00-22:00",
+      "location": "商业中心1层",
+      "createdAt": "2023-01-20T08:00:00Z",
+      "updatedAt": "2024-08-10T12:00:00Z"
+    },
+    {
+      "id": "service_004",
+      "communityId": "comm_001",
+      "name": "社区巴士",
+      "category": "transportation",
+      "provider": "阳光交通服务",
+      "status": "active",
+      "usageCount": 950,
+      "rating": 4.3,
+      "description": "连接地铁站和主要商业区的社区巴士服务",
+      "contactInfo": "010-12345004",
+      "operatingHours": "06:30-22:30",
+      "location": "社区南门",
+      "createdAt": "2023-03-01T08:00:00Z",
+      "updatedAt": "2024-08-08T18:00:00Z"
+    },
+    {
+      "id": "service_005",
+      "communityId": "comm_002",
+      "name": "商务中心",
+      "category": "other",
+      "provider": "绿城商业服务",
+      "status": "active",
+      "usageCount": 450,
+      "rating": 4.6,
+      "description": "提供会议室租赁、商务服务、打印复印等服务",
+      "contactInfo": "010-87654001",
+      "operatingHours": "08:00-20:00",
+      "location": "A座2层",
+      "createdAt": "2023-04-01T08:00:00Z",
+      "updatedAt": "2024-08-07T14:30:00Z"
+    }
+  ],
+  "demographics": [
+    {
+      "communityId": "comm_001",
+      "communityName": "阳光花园社区",
+      "totalPopulation": 1256,
+      "children": 189,
+      "adults": 892,
+      "elderly": 175,
+      "households": 480,
+      "averageHouseholdSize": 2.62,
+      "maleCount": 618,
+      "femaleCount": 638,
+      "birthRate": 12.5,
+      "deathRate": 6.8,
+      "migrationRate": 3.2,
+      "updatedAt": "2024-08-01T00:00:00Z"
+    },
+    {
+      "communityId": "comm_002",
+      "communityName": "绿城商业广场",
+      "totalPopulation": 0,
+      "children": 0,
+      "adults": 0,
+      "elderly": 0,
+      "households": 0,
+      "averageHouseholdSize": 0,
+      "maleCount": 0,
+      "femaleCount": 0,
+      "birthRate": 0,
+      "deathRate": 0,
+      "migrationRate": 0,
+      "updatedAt": "2024-08-01T00:00:00Z"
+    },
+    {
+      "communityId": "comm_003",
+      "communityName": "和谐家园",
+      "totalPopulation": 856,
+      "children": 128,
+      "adults": 612,
+      "elderly": 116,
+      "households": 320,
+      "averageHouseholdSize": 2.68,
+      "maleCount": 425,
+      "femaleCount": 431,
+      "birthRate": 14.2,
+      "deathRate": 7.1,
+      "migrationRate": 2.8,
+      "updatedAt": "2024-08-01T00:00:00Z"
+    }
+  ],
+  "stats": {
+    "totalCommunities": 3,
+    "totalPopulation": 2112,
+    "totalHouseholds": 800,
+    "activeServices": 5,
+    "satisfactionRate": 92.5,
+    "serviceUtilization": 78.3,
+    "averageResponseTime": 2.4
+  },
+  "ageDistribution": [
+    {
+      "ageGroup": "0-14岁",
+      "count": 317,
+      "percentage": 15.0
+    },
+    {
+      "ageGroup": "15-29岁",
+      "count": 528,
+      "percentage": 25.0
+    },
+    {
+      "ageGroup": "30-44岁",
+      "count": 634,
+      "percentage": 30.0
+    },
+    {
+      "ageGroup": "45-59岁",
+      "count": 422,
+      "percentage": 20.0
+    },
+    {
+      "ageGroup": "60岁以上",
+      "count": 211,
+      "percentage": 10.0
+    }
+  ],
+  "genderRatio": [
+    {
+      "gender": "男性",
+      "count": 1043,
+      "percentage": 49.4
+    },
+    {
+      "gender": "女性",
+      "count": 1069,
+      "percentage": 50.6
+    }
+  ],
+  "populationTrend": [
+    {
+      "date": "2024-01",
+      "population": 1980,
+      "households": 750,
+      "newResidents": 45,
+      "movedOut": 23
+    },
+    {
+      "date": "2024-02",
+      "population": 2002,
+      "households": 758,
+      "newResidents": 38,
+      "movedOut": 16
+    },
+    {
+      "date": "2024-03",
+      "population": 2024,
+      "households": 766,
+      "newResidents": 42,
+      "movedOut": 20
+    },
+    {
+      "date": "2024-04",
+      "population": 2046,
+      "households": 774,
+      "newResidents": 35,
+      "movedOut": 13
+    },
+    {
+      "date": "2024-05",
+      "population": 2068,
+      "households": 782,
+      "newResidents": 40,
+      "movedOut": 18
+    },
+    {
+      "date": "2024-06",
+      "population": 2090,
+      "households": 790,
+      "newResidents": 37,
+      "movedOut": 15
+    },
+    {
+      "date": "2024-07",
+      "population": 2112,
+      "households": 800,
+      "newResidents": 43,
+      "movedOut": 21
+    }
+  ],
+  "serviceUsage": [
+    {
+      "serviceName": "便民超市",
+      "category": "shopping",
+      "usageCount": 2800,
+      "rating": 4.2,
+      "trend": 8.5
+    },
+    {
+      "serviceName": "社区医疗站",
+      "category": "healthcare",
+      "usageCount": 1250,
+      "rating": 4.5,
+      "trend": 12.3
+    },
+    {
+      "serviceName": "社区巴士",
+      "category": "transportation",
+      "usageCount": 950,
+      "rating": 4.3,
+      "trend": -2.1
+    },
+    {
+      "serviceName": "商务中心",
+      "category": "other",
+      "usageCount": 450,
+      "rating": 4.6,
+      "trend": 15.7
+    },
+    {
+      "serviceName": "阳光幼儿园",
+      "category": "education",
+      "usageCount": 180,
+      "rating": 4.8,
+      "trend": 5.2
+    }
+  ],
+  "processingEfficiency": [
+    {
+      "date": "2024-07-01",
+      "totalIssues": 45,
+      "resolvedIssues": 42,
+      "averageResponseTime": 2.8,
+      "satisfactionRate": 89.5
+    },
+    {
+      "date": "2024-07-08",
+      "totalIssues": 38,
+      "resolvedIssues": 36,
+      "averageResponseTime": 2.5,
+      "satisfactionRate": 91.2
+    },
+    {
+      "date": "2024-07-15",
+      "totalIssues": 52,
+      "resolvedIssues": 49,
+      "averageResponseTime": 2.2,
+      "satisfactionRate": 93.8
+    },
+    {
+      "date": "2024-07-22",
+      "totalIssues": 41,
+      "resolvedIssues": 40,
+      "averageResponseTime": 2.0,
+      "satisfactionRate": 95.1
+    },
+    {
+      "date": "2024-07-29",
+      "totalIssues": 47,
+      "resolvedIssues": 46,
+      "averageResponseTime": 1.8,
+      "satisfactionRate": 96.3
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann_001",
+      "title": "社区游泳池维护通知",
+      "content": "为了提供更好的服务，社区游泳池将于8月15日-20日进行维护，期间暂停开放。",
+      "type": "maintenance",
+      "priority": "normal",
+      "publishDate": "2024-08-10T09:00:00Z",
+      "expiryDate": "2024-08-25T23:59:59Z",
+      "status": "published",
+      "readCount": 156
+    },
+    {
+      "id": "ann_002",
+      "title": "社区中秋节活动通知",
+      "content": "社区将于9月15日晚举办中秋节联欢活动，欢迎居民参加。",
+      "type": "activity",
+      "priority": "high",
+      "publishDate": "2024-08-08T10:00:00Z",
+      "expiryDate": "2024-09-16T23:59:59Z",
+      "status": "published",
+      "readCount": 289
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_001",
+      "title": "社区健身操培训",
+      "description": "专业教练指导，适合各年龄段居民参与",
+      "type": "fitness",
+      "startTime": "2024-08-15T19:00:00Z",
+      "endTime": "2024-08-15T20:30:00Z",
+      "location": "社区广场",
+      "maxParticipants": 50,
+      "currentParticipants": 32,
+      "status": "open",
+      "organizer": "社区居委会"
+    },
+    {
+      "id": "act_002",
+      "title": "儿童绘画比赛",
+      "description": "6-12岁儿童绘画比赛，优胜者将获得精美奖品",
+      "type": "education",
+      "startTime": "2024-08-20T14:00:00Z",
+      "endTime": "2024-08-20T17:00:00Z",
+      "location": "社区活动中心",
+      "maxParticipants": 30,
+      "currentParticipants": 18,
+      "status": "open",
+      "organizer": "阳光幼儿园"
+    }
+  ]
+}

@@ -1,151 +1,179 @@
 <template>
-  <el-container class="main-layout">
+  <div class="main-layout" :class="{ 'sidebar-collapsed': themeStore.sidebarCollapsed }">
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+      <div class="grid-pattern"></div>
+      <div class="glow-effects">
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+        <div class="glow-circle glow-3"></div>
+      </div>
+    </div>
+
     <!-- 侧边栏 -->
-    <el-aside :width="isCollapse ? '64px' : '256px'" class="sidebar">
-      <div class="logo-container">
-        <div class="logo">
-          <el-icon size="32" color="#409EFF">
-            <House />
-          </el-icon>
-          <span v-show="!isCollapse" class="logo-text">智慧社区</span>
+    <aside class="sidebar" :class="{ collapsed: themeStore.sidebarCollapsed }">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <el-icon size="32"><House /></el-icon>
+          </div>
+          <transition name="fade">
+            <div v-show="!themeStore.sidebarCollapsed" class="logo-text">
+              <h1>智慧社区</h1>
+              <p>SMART COMMUNITY</p>
+            </div>
+          </transition>
         </div>
       </div>
-      
-      <el-menu
-        :default-active="$route.path"
-        :collapse="isCollapse"
-        :unique-opened="true"
-        router
-        class="sidebar-menu"
-        background-color="#001529"
-        text-color="#ffffff"
-        active-text-color="#409EFF"
-      >
-        <el-menu-item index="/dashboard">
-          <el-icon><DataAnalysis /></el-icon>
-          <template #title>总控台</template>
-        </el-menu-item>
-        
-        <el-sub-menu index="access">
-          <template #title>
-            <el-icon><Lock /></el-icon>
-            <span>门禁管理</span>
-          </template>
-          <el-menu-item index="/access/devices">设备管理</el-menu-item>
-          <el-menu-item index="/access/records">通行记录</el-menu-item>
-          <el-menu-item index="/access/permissions">权限管理</el-menu-item>
-        </el-sub-menu>
-        
-        <el-sub-menu index="monitor">
-          <template #title>
-            <el-icon><Camera /></el-icon>
-            <span>监控系统</span>
-          </template>
-          <el-menu-item index="/monitor/live">实时监控</el-menu-item>
-          <el-menu-item index="/monitor/playback">录像回放</el-menu-item>
-          <el-menu-item index="/monitor/map">2D地图</el-menu-item>
-        </el-sub-menu>
-        
-        <el-sub-menu index="property">
-          <template #title>
-            <el-icon><House /></el-icon>
-            <span>物业管理</span>
-          </template>
-          <el-menu-item index="/property/visitors">访客管理</el-menu-item>
-          <el-menu-item index="/property/maintenance">维修管理</el-menu-item>
-          <el-menu-item index="/property/finance">财务管理</el-menu-item>
-          <el-menu-item index="/property/notices">通知公告</el-menu-item>
-        </el-sub-menu>
-        
-        <el-sub-menu index="users">
-          <template #title>
-            <el-icon><User /></el-icon>
-            <span>用户管理</span>
-          </template>
-          <el-menu-item index="/users/residents">住户管理</el-menu-item>
-          <el-menu-item index="/users/tenants">租户管理</el-menu-item>
-          <el-menu-item index="/users/staff">员工管理</el-menu-item>
-        </el-sub-menu>
-        
-        <el-sub-menu index="community">
-          <template #title>
-            <el-icon><OfficeBuilding /></el-icon>
-            <span>社区服务</span>
-          </template>
-          <el-menu-item index="/community/population">人口统计</el-menu-item>
-          <el-menu-item index="/community/services">社区服务</el-menu-item>
-          <el-menu-item index="/community/activities">社区活动</el-menu-item>
-        </el-sub-menu>
-        
-        <el-menu-item index="/settings">
-          <el-icon><Setting /></el-icon>
-          <template #title>系统设置</template>
-        </el-menu-item>
-      </el-menu>
-    </el-aside>
 
-    <!-- 主内容区 -->
-    <el-container class="main-container">
-      <!-- 顶部导航栏 -->
-      <el-header class="header">
-        <div class="header-left">
-          <el-button
-            type="text"
-            size="large"
-            @click="toggleCollapse"
-            class="collapse-btn"
-          >
-            <el-icon size="20">
-              <Expand v-if="isCollapse" />
-              <Fold v-else />
-            </el-icon>
-          </el-button>
-          
-          <el-breadcrumb separator="/" class="breadcrumb">
-            <el-breadcrumb-item
-              v-for="item in breadcrumbList"
-              :key="item.path"
-              :to="item.path"
-            >
-              {{ item.title }}
-            </el-breadcrumb-item>
-          </el-breadcrumb>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div v-show="!themeStore.sidebarCollapsed" class="section-title">核心功能</div>
+          <ul class="nav-menu">
+            <li v-for="item in coreMenuItems" :key="item.path" class="nav-item">
+              <router-link 
+                :to="item.path" 
+                class="nav-link"
+                :class="{ active: $route.path === item.path }"
+              >
+                <div class="nav-icon">
+                  <el-icon size="20">
+                    <component :is="item.icon" />
+                  </el-icon>
+                </div>
+                <transition name="fade">
+                  <span v-show="!themeStore.sidebarCollapsed" class="nav-text">
+                    {{ item.title }}
+                  </span>
+                </transition>
+                <div class="nav-indicator"></div>
+              </router-link>
+            </li>
+          </ul>
         </div>
-        
+
+        <div class="nav-section">
+          <div v-show="!themeStore.sidebarCollapsed" class="section-title">管理功能</div>
+          <ul class="nav-menu">
+            <li v-for="item in managementMenuItems" :key="item.path" class="nav-item">
+              <router-link 
+                :to="item.path" 
+                class="nav-link"
+                :class="{ active: $route.path === item.path }"
+              >
+                <div class="nav-icon">
+                  <el-icon size="20">
+                    <component :is="item.icon" />
+                  </el-icon>
+                </div>
+                <transition name="fade">
+                  <span v-show="!themeStore.sidebarCollapsed" class="nav-text">
+                    {{ item.title }}
+                  </span>
+                </transition>
+                <div class="nav-indicator"></div>
+              </router-link>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div v-show="!themeStore.sidebarCollapsed" class="section-title">系统设置</div>
+          <ul class="nav-menu">
+            <li v-for="item in systemMenuItems" :key="item.path" class="nav-item">
+              <router-link 
+                :to="item.path" 
+                class="nav-link"
+                :class="{ active: $route.path === item.path }"
+              >
+                <div class="nav-icon">
+                  <el-icon size="20">
+                    <component :is="item.icon" />
+                  </el-icon>
+                </div>
+                <transition name="fade">
+                  <span v-show="!themeStore.sidebarCollapsed" class="nav-text">
+                    {{ item.title }}
+                  </span>
+                </transition>
+                <div class="nav-indicator"></div>
+              </router-link>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- 侧边栏底部 -->
+      <div class="sidebar-footer">
+        <div class="user-info" v-if="!themeStore.sidebarCollapsed">
+          <el-avatar :size="40" :src="userStore.userAvatar">
+            {{ userStore.userName?.charAt(0) }}
+          </el-avatar>
+          <div class="user-details">
+            <div class="user-name">{{ userStore.userName }}</div>
+            <div class="user-role">{{ userTypeText }}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+      <!-- 顶部导航栏 -->
+      <header class="top-header">
+        <div class="header-left">
+          <el-button 
+            class="sidebar-toggle" 
+            @click="themeStore.toggleSidebar"
+            :icon="themeStore.sidebarCollapsed ? Expand : Fold"
+            circle
+            size="large"
+          />
+          
+          <div class="breadcrumb-container">
+            <el-breadcrumb separator="/">
+              <el-breadcrumb-item>{{ currentPageTitle }}</el-breadcrumb-item>
+            </el-breadcrumb>
+          </div>
+        </div>
+
         <div class="header-right">
+          <!-- 主题切换 -->
+          <el-tooltip :content="themeStore.isDark ? '切换到亮色主题' : '切换到暗色主题'">
+            <el-button 
+              class="theme-toggle"
+              @click="themeStore.toggleTheme"
+              :icon="themeStore.isDark ? Sunny : Moon"
+              circle
+              size="large"
+            />
+          </el-tooltip>
+
           <!-- 通知 -->
-          <el-badge :value="notificationCount" class="notification-badge">
-            <el-button type="text" size="large">
-              <el-icon size="20"><Bell /></el-icon>
-            </el-button>
+          <el-badge :value="3" class="notification-badge">
+            <el-button :icon="Bell" circle size="large" />
           </el-badge>
-          
-          <!-- 全屏 -->
-          <el-button type="text" size="large" @click="toggleFullscreen">
-            <el-icon size="20">
-              <FullScreen v-if="!isFullscreen" />
-              <Aim v-else />
-            </el-icon>
-          </el-button>
-          
-          <!-- 用户信息 -->
-          <el-dropdown @command="handleUserCommand" class="user-dropdown">
-            <div class="user-info">
-              <el-avatar :size="32" :src="userStore.avatar">
+
+          <!-- 用户菜单 -->
+          <el-dropdown class="user-dropdown" @command="handleUserCommand">
+            <div class="user-avatar-container">
+              <el-avatar :size="36" :src="userStore.userAvatar">
                 {{ userStore.userName?.charAt(0) }}
               </el-avatar>
-              <span class="username">{{ userStore.userName }}</span>
-              <el-icon class="dropdown-icon"><ArrowDown /></el-icon>
+              <div class="user-info-header">
+                <div class="user-name">{{ userStore.userName }}</div>
+                <div class="user-status">在线</div>
+              </div>
             </div>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item command="profile">
                   <el-icon><User /></el-icon>
-                  个人中心
+                  个人资料
                 </el-dropdown-item>
                 <el-dropdown-item command="settings">
                   <el-icon><Setting /></el-icon>
-                  账户设置
+                  系统设置
                 </el-dropdown-item>
                 <el-dropdown-item divided command="logout">
                   <el-icon><SwitchButton /></el-icon>
@@ -155,207 +183,416 @@
             </template>
           </el-dropdown>
         </div>
-      </el-header>
+      </header>
 
-      <!-- 主要内容 -->
-      <el-main class="main-content">
+      <!-- 页面内容 -->
+      <div class="page-content">
         <router-view v-slot="{ Component }">
-          <transition name="fade-transform" mode="out-in">
+          <transition name="page-fade" mode="out-in">
             <component :is="Component" />
           </transition>
         </router-view>
-      </el-main>
-    </el-container>
-  </el-container>
+      </div>
+    </main>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { useUserStore } from '../stores/user'
+import { useUserStore } from '@/stores/user'
+import { useThemeStore } from '@/stores/theme'
 import {
-  House,
-  DataAnalysis,
-  Lock,
-  Camera,
-  User,
-  OfficeBuilding,
-  Setting,
-  Expand,
-  Fold,
-  Bell,
-  FullScreen,
-  Aim,
-  ArrowDown,
-  SwitchButton
+  House, User, Lock, Camera, OfficeBuilding, Location, Setting, DataAnalysis,
+  Expand, Fold, Sunny, Moon, Bell, SwitchButton, Monitor, UserFilled
 } from '@element-plus/icons-vue'
 
-const route = useRoute()
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
+const themeStore = useThemeStore()
 
-const isCollapse = ref(false)
-const isFullscreen = ref(false)
-const notificationCount = ref(5)
+// 菜单项配置
+const coreMenuItems = [
+  { path: '/dashboard', title: '仪表盘', icon: DataAnalysis },
+  { path: '/access-control', title: '门禁管理', icon: Lock },
+  { path: '/monitoring', title: '监控管理', icon: Camera },
+]
 
-// 面包屑导航
-const breadcrumbList = computed(() => {
-  const matched = route.matched.filter(item => item.meta && item.meta.title)
-  const breadcrumbs = matched.map(item => ({
-    path: item.path,
-    title: item.meta?.title || ''
-  }))
-  
-  // 如果不是首页，添加首页到面包屑
-  if (route.path !== '/dashboard') {
-    breadcrumbs.unshift({
-      path: '/dashboard',
-      title: '总控台'
-    })
+const managementMenuItems = [
+  { path: '/property-management', title: '物业管理', icon: OfficeBuilding },
+  { path: '/community-management', title: '社区管理', icon: Location },
+  { path: '/users', title: '用户管理', icon: UserFilled },
+]
+
+const systemMenuItems = [
+  { path: '/settings', title: '系统设置', icon: Setting },
+]
+
+// 计算属性
+const userTypeText = computed(() => {
+  const typeMap = {
+    admin: '总管',
+    community: '社区管理',
+    property: '物业管理',
+    resident: '住户',
+    tenant: '租户'
   }
-  
-  return breadcrumbs
+  return typeMap[userStore.userType as keyof typeof typeMap] || '用户'
 })
 
-// 切换侧边栏折叠状态
-const toggleCollapse = () => {
-  isCollapse.value = !isCollapse.value
-}
+const currentPageTitle = computed(() => {
+  const allMenuItems = [...coreMenuItems, ...managementMenuItems, ...systemMenuItems]
+  const currentItem = allMenuItems.find(item => item.path === route.path)
+  return currentItem?.title || '页面'
+})
 
-// 切换全屏
-const toggleFullscreen = () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen()
-    isFullscreen.value = true
-  } else {
-    document.exitFullscreen()
-    isFullscreen.value = false
-  }
-}
-
-// 处理用户下拉菜单命令
+// 用户操作处理
 const handleUserCommand = async (command: string) => {
   switch (command) {
     case 'profile':
-      router.push('/profile')
+      ElMessage.info('个人资料功能开发中...')
       break
     case 'settings':
       router.push('/settings')
       break
     case 'logout':
       try {
-        await ElMessageBox.confirm(
-          '确定要退出登录吗？',
-          '提示',
-          {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }
-        )
-        
-        await userStore.logoutAction()
-        ElMessage.success('退出登录成功')
+        await ElMessageBox.confirm('确定要退出登录吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        })
+        userStore.logoutAction()
         router.push('/login')
       } catch {
-        // 用户取消操作
+        // 用户取消
       }
       break
   }
 }
-
-// 监听全屏状态变化
-const handleFullscreenChange = () => {
-  isFullscreen.value = !!document.fullscreenElement
-}
-
-onMounted(() => {
-  document.addEventListener('fullscreenchange', handleFullscreenChange)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('fullscreenchange', handleFullscreenChange)
-})
 </script>
 
 <style scoped>
 .main-layout {
+  display: flex;
   height: 100vh;
-}
-
-.sidebar {
-  background-color: #001529;
-  transition: width 0.3s ease;
+  width: 100vw;
+  background: var(--theme-bg-primary);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   overflow: hidden;
 }
 
+/* 背景装饰 */
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(var(--theme-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-border) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}
+
+.glow-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.glow-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.1;
+  animation: float 6s ease-in-out infinite;
+}
+
+.glow-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--theme-primary);
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.glow-2 {
+  width: 200px;
+  height: 200px;
+  background: var(--theme-secondary);
+  top: 60%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+.glow-3 {
+  width: 250px;
+  height: 250px;
+  background: var(--theme-info);
+  bottom: 20%;
+  left: 50%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
+}
+
+/* 侧边栏 */
+.sidebar {
+  width: 280px;
+  background: var(--theme-bg-card);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--theme-border);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 10;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.sidebar-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--theme-border);
+}
+
 .logo-container {
-  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--theme-gradient);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #1f1f1f;
+  color: white;
+  box-shadow: var(--theme-shadow);
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  color: #ffffff;
+.logo-text h1 {
   font-size: 18px;
   font-weight: 600;
+  color: var(--theme-text-primary);
+  margin: 0;
+  line-height: 1.2;
 }
 
-.logo-text {
-  margin-left: 12px;
+.logo-text p {
+  font-size: 10px;
+  color: var(--theme-text-tertiary);
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 导航菜单 */
+.sidebar-nav {
+  flex: 1;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.nav-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 12px;
+  color: var(--theme-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 20px 12px;
+  font-weight: 500;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin-bottom: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  border-radius: 0 25px 25px 0;
+  margin-right: 12px;
+}
+
+.nav-link:hover {
+  background: var(--theme-bg-glass);
+  color: var(--theme-primary);
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: var(--theme-gradient);
+  color: white;
+  box-shadow: var(--theme-shadow-hover);
+}
+
+.nav-link.active .nav-indicator {
+  opacity: 1;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.nav-text {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.nav-indicator {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: var(--theme-primary);
+  border-radius: 2px;
+  opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.sidebar-menu {
-  border-right: none;
-  height: calc(100vh - 64px);
+/* 侧边栏底部 */
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid var(--theme-border);
 }
 
-.sidebar-menu:not(.el-menu--collapse) {
-  width: 256px;
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.main-container {
-  background-color: #f5f7fa;
+.user-details {
+  flex: 1;
 }
 
-.header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e8eaec;
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--theme-text-primary);
+  line-height: 1.2;
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--theme-text-tertiary);
+}
+
+/* 主内容区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* 顶部导航栏 */
+.top-header {
+  height: 70px;
+  background: var(--theme-bg-card);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--theme-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  position: relative;
+  z-index: 5;
 }
 
 .header-left {
   display: flex;
   align-items: center;
+  gap: 16px;
 }
 
-.collapse-btn {
-  margin-right: 16px;
-  color: #666;
+.sidebar-toggle {
+  background: var(--theme-bg-glass) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text-primary) !important;
 }
 
-.collapse-btn:hover {
-  color: #409EFF;
+.sidebar-toggle:hover {
+  background: var(--theme-primary) !important;
+  border-color: var(--theme-primary) !important;
+  color: white !important;
 }
 
-.breadcrumb {
-  font-size: 14px;
+.breadcrumb-container {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--theme-text-primary);
 }
 
 .header-right {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.theme-toggle {
+  background: var(--theme-bg-glass) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.theme-toggle:hover {
+  background: var(--theme-primary) !important;
+  border-color: var(--theme-primary) !important;
+  color: white !important;
 }
 
 .notification-badge {
@@ -366,86 +603,93 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.user-info {
+.user-avatar-container {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: background-color 0.3s ease;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
 }
 
-.user-info:hover {
-  background-color: #f5f7fa;
+.user-avatar-container:hover {
+  background: var(--theme-bg-glass);
 }
 
-.username {
+.user-info-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info-header .user-name {
   font-size: 14px;
-  color: #2c3e50;
   font-weight: 500;
+  color: var(--theme-text-primary);
+  line-height: 1.2;
 }
 
-.dropdown-icon {
+.user-status {
   font-size: 12px;
-  color: #909399;
+  color: var(--theme-success);
 }
 
-.main-content {
-  padding: 24px;
+/* 页面内容 */
+.page-content {
+  flex: 1;
+  height: calc(100vh - 70px);
   overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--theme-bg-secondary);
+  position: relative;
 }
 
-/* 页面切换动画 */
-.fade-transform-enter-active,
-.fade-transform-leave-active {
-  transition: all 0.3s ease;
+/* 过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
 }
 
-.fade-transform-enter-from {
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
-  transform: translateX(30px);
 }
 
-.fade-transform-leave-to {
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-fade-enter-from {
   opacity: 0;
-  transform: translateX(-30px);
+  transform: translateY(20px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-  .header {
-    padding: 0 16px;
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+  }
+  
+  .sidebar-collapsed .sidebar {
+    transform: translateX(0);
   }
   
   .main-content {
-    padding: 16px;
+    margin-left: 0;
   }
   
-  .breadcrumb {
+  .header-left .breadcrumb-container {
     display: none;
   }
-  
-  .username {
-    display: none;
-  }
-}
-
-/* 滚动条样式 */
-.main-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.main-content::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
-}
-
-.main-content::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 3px;
-}
-
-.main-content::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
 }
 </style>

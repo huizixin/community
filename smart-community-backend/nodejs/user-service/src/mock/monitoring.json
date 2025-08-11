@@ -1,0 +1,141 @@
+{
+  "cameras": [
+    {
+      "id": "cam_001",
+      "name": "社区大门监控",
+      "type": "entrance",
+      "location": "社区主入口",
+      "communityId": "community_001",
+      "buildingId": null,
+      "position": {
+        "x": 100,
+        "y": 50,
+        "floor": 0
+      },
+      "status": "online",
+      "ipAddress": "192.168.1.101",
+      "rtspUrl": "rtsp://192.168.1.101:554/stream1",
+      "webUrl": "http://192.168.1.101/live",
+      "resolution": "1920x1080",
+      "features": ["face_recognition", "motion_detection", "night_vision"],
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "cam_002",
+      "name": "1栋楼道监控",
+      "type": "corridor",
+      "location": "1栋1楼楼道",
+      "communityId": "community_001",
+      "buildingId": "building_001",
+      "position": {
+        "x": 200,
+        "y": 150,
+        "floor": 1
+      },
+      "status": "online",
+      "ipAddress": "192.168.1.102",
+      "rtspUrl": "rtsp://192.168.1.102:554/stream1",
+      "webUrl": "http://192.168.1.102/live",
+      "resolution": "1920x1080",
+      "features": ["face_recognition", "motion_detection"],
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "cam_003",
+      "name": "地下车库监控",
+      "type": "parking",
+      "location": "地下一层车库A区",
+      "communityId": "community_001",
+      "buildingId": null,
+      "position": {
+        "x": 300,
+        "y": 400,
+        "floor": -1
+      },
+      "status": "online",
+      "ipAddress": "192.168.1.103",
+      "rtspUrl": "rtsp://192.168.1.103:554/stream1",
+      "webUrl": "http://192.168.1.103/live",
+      "resolution": "1920x1080",
+      "features": ["license_plate_recognition", "motion_detection", "night_vision"],
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    },
+    {
+      "id": "cam_004",
+      "name": "围墙周界监控",
+      "type": "perimeter",
+      "location": "社区东侧围墙",
+      "communityId": "community_001",
+      "buildingId": null,
+      "position": {
+        "x": 500,
+        "y": 200,
+        "floor": 0
+      },
+      "status": "online",
+      "ipAddress": "192.168.1.104",
+      "rtspUrl": "rtsp://192.168.1.104:554/stream1",
+      "webUrl": "http://192.168.1.104/live",
+      "resolution": "1920x1080",
+      "features": ["motion_detection", "intrusion_detection", "night_vision"],
+      "lastHeartbeat": "2025-08-11T08:00:00.000Z",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alert_001",
+      "cameraId": "cam_004",
+      "type": "intrusion_detection",
+      "level": "high",
+      "title": "围墙入侵检测",
+      "description": "检测到有人翻越东侧围墙",
+      "timestamp": "2025-08-11T02:30:00.000Z",
+      "status": "handled",
+      "handledBy": "3",
+      "handledAt": "2025-08-11T02:35:00.000Z",
+      "metadata": {
+        "confidence": 0.92,
+        "imageUrl": "/alerts/alert_001.jpg",
+        "videoUrl": "/alerts/alert_001.mp4"
+      }
+    },
+    {
+      "id": "alert_002",
+      "cameraId": "cam_003",
+      "type": "license_plate_recognition",
+      "level": "medium",
+      "title": "未授权车辆进入",
+      "description": "车牌号京A12345的车辆未在授权列表中",
+      "timestamp": "2025-08-11T07:20:00.000Z",
+      "status": "pending",
+      "handledBy": null,
+      "handledAt": null,
+      "metadata": {
+        "licensePlate": "京A12345",
+        "confidence": 0.95,
+        "imageUrl": "/alerts/alert_002.jpg"
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "id": "rec_001",
+      "cameraId": "cam_001",
+      "startTime": "2025-08-11T07:00:00.000Z",
+      "endTime": "2025-08-11T08:00:00.000Z",
+      "duration": 3600,
+      "fileSize": 1024000000,
+      "filePath": "/recordings/2025/08/11/cam_001_070000.mp4",
+      "status": "completed",
+      "createdAt": "2025-08-11T08:00:00.000Z"
+    }
+  ]
+}

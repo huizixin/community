@@ -4,13 +4,13 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  ManyToMany,
-  JoinTable,
-  OneToMany,
+  // ManyToMany,
+  // JoinTable,
+  // OneToMany,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 // import { Role } from '../../roles/entities/role.entity';
-import { UserProfile } from './user-profile.entity';
+// import { UserProfile } from './user-profile.entity';
 
 export enum UserStatus {
   ACTIVE = 'active',
@@ -86,18 +86,18 @@ export class User {
   @UpdateDateColumn()
   updatedAt: Date;
 
-  // 关联角色
-  @ManyToMany(() => Role, role => role.users)
-  @JoinTable({
-    name: 'user_roles',
-    joinColumn: { name: 'user_id', referencedColumnName: 'id' },
-    inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
-  })
-  roles: Role[];
+  // 关联角色 - 暂时注释，等待角色模块完成
+  // @ManyToMany(() => Role, role => role.users)
+  // @JoinTable({
+  //   name: 'user_roles',
+  //   joinColumn: { name: 'user_id', referencedColumnName: 'id' },
+  //   inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
+  // })
+  // roles: Role[];
 
-  // 用户详细信息
-  @OneToMany(() => UserProfile, profile => profile.user)
-  profiles: UserProfile[];
+  // 用户详细信息 - 暂时注释，等待UserProfile模块完成
+  // @OneToMany(() => UserProfile, profile => profile.user)
+  // profiles: UserProfile[];
 
   constructor(partial: Partial<User>) {
     Object.assign(this, partial);

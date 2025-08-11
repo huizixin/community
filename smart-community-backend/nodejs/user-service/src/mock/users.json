@@ -1,0 +1,124 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "email": "admin@community.com",
+      "phone": "13800138000",
+      "userType": "admin",
+      "status": "active",
+      "realName": "系统管理员",
+      "idCard": "110101199001011234",
+      "avatar": "/avatars/admin.jpg",
+      "lastLoginAt": "2025-08-11T08:00:00.000Z",
+      "lastLoginIp": "192.168.1.100",
+      "loginCount": 156,
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:00:00.000Z",
+      "roles": ["super_admin"],
+      "permissions": ["*"],
+      "metadata": {
+        "department": "系统管理部",
+        "position": "系统管理员"
+      }
+    },
+    {
+      "id": "2",
+      "username": "community_admin",
+      "email": "community@example.com",
+      "phone": "13800138001",
+      "userType": "community",
+      "status": "active",
+      "realName": "张社区",
+      "idCard": "110101199002021234",
+      "avatar": "/avatars/community.jpg",
+      "lastLoginAt": "2025-08-11T07:30:00.000Z",
+      "lastLoginIp": "192.168.1.101",
+      "loginCount": 89,
+      "createdAt": "2025-01-15T00:00:00.000Z",
+      "updatedAt": "2025-08-11T07:30:00.000Z",
+      "roles": ["community_admin"],
+      "permissions": ["community:*", "property:read", "resident:read"],
+      "metadata": {
+        "communityId": "community_001",
+        "communityName": "阳光社区",
+        "district": "朝阳区"
+      }
+    },
+    {
+      "id": "3",
+      "username": "property_manager",
+      "email": "property@example.com",
+      "phone": "13800138002",
+      "userType": "property",
+      "status": "active",
+      "realName": "李物业",
+      "idCard": "110101199003031234",
+      "avatar": "/avatars/property.jpg",
+      "lastLoginAt": "2025-08-11T08:15:00.000Z",
+      "lastLoginIp": "192.168.1.102",
+      "loginCount": 234,
+      "createdAt": "2025-02-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:15:00.000Z",
+      "roles": ["property_manager"],
+      "permissions": ["property:*", "resident:read", "visitor:*", "maintenance:*"],
+      "metadata": {
+        "propertyId": "property_001",
+        "propertyName": "阳光物业管理公司",
+        "communityId": "community_001"
+      }
+    },
+    {
+      "id": "4",
+      "username": "owner_001",
+      "email": "owner@example.com",
+      "phone": "13800138003",
+      "userType": "owner",
+      "status": "active",
+      "realName": "王业主",
+      "idCard": "110101199004041234",
+      "avatar": "/avatars/owner.jpg",
+      "lastLoginAt": "2025-08-11T07:45:00.000Z",
+      "lastLoginIp": "192.168.1.103",
+      "loginCount": 67,
+      "createdAt": "2025-03-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T07:45:00.000Z",
+      "roles": ["owner"],
+      "permissions": ["resident:*", "visitor:create", "maintenance:create"],
+      "metadata": {
+        "houseId": "house_001",
+        "houseNumber": "1栋2单元301",
+        "communityId": "community_001",
+        "propertyArea": 120.5,
+        "purchaseDate": "2023-06-15"
+      }
+    },
+    {
+      "id": "5",
+      "username": "tenant_001",
+      "email": "tenant@example.com",
+      "phone": "13800138004",
+      "userType": "tenant",
+      "status": "active",
+      "realName": "赵租客",
+      "idCard": "110101199005051234",
+      "avatar": "/avatars/tenant.jpg",
+      "lastLoginAt": "2025-08-11T08:10:00.000Z",
+      "lastLoginIp": "192.168.1.104",
+      "loginCount": 45,
+      "createdAt": "2025-06-01T00:00:00.000Z",
+      "updatedAt": "2025-08-11T08:10:00.000Z",
+      "roles": ["tenant"],
+      "permissions": ["resident:read", "visitor:create", "maintenance:create"],
+      "metadata": {
+        "houseId": "house_001",
+        "houseNumber": "1栋2单元301",
+        "communityId": "community_001",
+        "ownerId": "4",
+        "rentStartDate": "2025-06-01",
+        "rentEndDate": "2026-05-31",
+        "monthlyRent": 3500
+      }
+    }
+  ]
+}

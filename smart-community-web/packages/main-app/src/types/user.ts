@@ -39,6 +39,7 @@ export interface UserInfo {
 export interface LoginForm {
   username: string
   password: string
+  userType: UserType
   remember?: boolean
 }
 
