@@ -91,7 +91,6 @@ dist
 
 # vuepress v2.x temp and cache directory
 .temp
-.cache
 
 # Docusaurus cache and generated files
 .docusaurus
@@ -161,28 +160,18 @@ temp/
 *.sqlite
 *.db
 
-# NestJS specific
-dist/
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+
 
 # Vue.js specific
-dist/
+
 .nuxt/
-.output/
 .vite/
 .temp/
 
 # Flutter specific (for future mobile app)
 # Miscellaneous
 *.class
-*.log
 *.pyc
-*.swp
-.DS_Store
 .atom/
 .buildlog/
 .history
@@ -224,7 +213,6 @@ app.*.map.json
 docs/generated/
 
 # 忽略测试覆盖率报告
-coverage/
 test-results/
 
 # 忽略打包文件
@@ -241,7 +229,6 @@ uploads/
 public/uploads/
 
 # 忽略缓存文件
-.cache/
 *.cache
 
 # 忽略编译产物
