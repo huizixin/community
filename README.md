@@ -257,12 +257,9 @@ docker-compose up -d
 
 - 项目地址: [GitHub Repository]
 - 问题反馈: [Issues]
-- 技术支持: support@smartcommunity.com
-- 官方网站: https://smartcommunity.com
+- 技术支持: zixin_hui@163.com
 
-## 🙏 致谢
 
-感谢所有为这个项目做出贡献的开发者和用户！
 
 ---
 
