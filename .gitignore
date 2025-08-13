@@ -247,3 +247,4 @@ public/uploads/
 # 忽略编译产物
 *.js.map
 *.css.map
+smart-community-web/packages/main-app/components.d.ts

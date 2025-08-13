@@ -91,7 +91,7 @@
                 <span>{{ community.totalResidents }}人</span>
               </div>
               <div class="stat-item">
-                <el-icon size="16"><Car /></el-icon>
+                <el-icon size="16"><Van /></el-icon>
                 <span>{{ community.parkingSpaces }}车位</span>
               </div>
               <div class="stat-item">
@@ -179,7 +179,7 @@
           <div class="service-content">
             <div class="service-header">
               <div class="service-title">
-                <el-icon size="20"><Medicine /></el-icon>
+                <el-icon size="20"><FirstAidKit /></el-icon>
                 <span>疫苗接种管理</span>
               </div>
               <div class="service-actions">
@@ -250,7 +250,7 @@
           <div class="service-content">
             <div class="service-header">
               <div class="service-title">
-                <el-icon size="20"><School /></el-icon>
+                <el-icon size="20"><Reading /></el-icon>
                 <span>幼儿入学管理</span>
               </div>
               <div class="service-actions">
@@ -429,8 +429,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import {
-  Plus, DataAnalysis, Refresh, OfficeBuilding, House, User, Car, Monitor,
-  PieChart, Medicine, School, Calendar, Clock, Location, TrendCharts, Bottom
+  Plus, DataAnalysis, Refresh, OfficeBuilding, House, User, Van, Monitor,
+  PieChart, FirstAidKit, Reading, Calendar, Clock, Location, TrendCharts, Bottom
 } from '@element-plus/icons-vue'
 
 // 响应式数据

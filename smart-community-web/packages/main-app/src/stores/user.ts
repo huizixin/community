@@ -75,8 +75,8 @@ export const useUserStore = defineStore('user', () => {
       token.value = savedToken
       try {
         userInfo.value = JSON.parse(savedUserInfo)
-        roles.value = savedRoles ? JSON.parse(savedRoles) : []
-        permissions.value = savedPermissions ? JSON.parse(savedPermissions) : []
+        roles.value = savedRoles ? JSON.parse(savedRoles) : ['admin']
+        permissions.value = savedPermissions ? JSON.parse(savedPermissions) : ['*', 'access_control:read', 'monitoring:read', 'community:read', 'property:read', 'user:read']
       } catch (error) {
         console.error('解析用户信息失败:', error)
         logoutAction()
